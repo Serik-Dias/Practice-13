@@ -29,6 +29,13 @@ describe('Practice 12 — code-based UI', () => {
     expect(status).toHaveTextContent('Check your input');
     expect(status).toHaveTextContent('Duration must be a whole number from 1 to 120 minutes');
   });
+  it('UI6 shows the specific Issue #1 message for 121 minutes', () => {
+    render(<App />);
+    const status = run({ duration: '121' });
+    expect(status).toHaveTextContent('Check your input');
+    expect(status).toHaveTextContent('121 minutes is too long. Choose a duration of 120 minutes or less.');
+    expect(status).toHaveTextContent('Reason code: INVALID_DURATION');
+  });
   it('UI4 clears the old result when an input changes', () => {
     render(<App />);
     run();

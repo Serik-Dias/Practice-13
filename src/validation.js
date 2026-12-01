@@ -14,7 +14,9 @@ export function validateRequest({ startTime, duration, blocked }, { now }) {
   const text = typeof duration === 'number' ? String(duration) : String(duration ?? '').trim();
   const minutes = Number(text);
   if (text === '' || !Number.isInteger(minutes) || minutes <= 0 || minutes > MAX_DURATION || start + minutes > 1440) {
-    return { ok: false, reasonCode: 'INVALID_DURATION' };
+    // Issue #1: a whole number above the limit gets its own message; the reason code is unchanged.
+    const tooLong = Number.isInteger(minutes) && minutes > MAX_DURATION;
+    return { ok: false, reasonCode: 'INVALID_DURATION', ...(tooLong && { detail: { tooLong: minutes } }) };
   }
   if (start <= now) return { ok: false, reasonCode: 'PAST_START' };
   return { ok: true, value: { start, end: start + minutes, minutes, blocked: blocked === true } };
