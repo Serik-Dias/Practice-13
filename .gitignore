@@ -1,0 +1,8 @@
+node_modules/
+dist/
+replay-output/
+coverage/
+.env
+.env.*
+*.log
+.DS_Store
