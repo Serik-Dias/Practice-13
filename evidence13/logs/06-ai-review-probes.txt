@@ -1,0 +1,8 @@
+"121"                      INVALID_DURATION  121 minutes is too long. Choose a duration of 120 minutes or less.
+"1e3"                      INVALID_DURATION  1000 minutes is too long. Choose a duration of 120 minutes or less.
+"0x3C"                     AVAILABLE         11:00 for 60 min is free. This check does not create a booking.
+" 60 "                     AVAILABLE         11:00 for 60 min is free. This check does not create a booking.
+"999999999999999999999"    INVALID_DURATION  1e+21 minutes is too long. Choose a duration of 120 minutes or less.
+"121.0"                    INVALID_DURATION  121 minutes is too long. Choose a duration of 120 minutes or less.
+"-5"                       INVALID_DURATION  Duration must be a whole number from 1 to 120 minutes and end by 24:00.
+"<b>1</b>"                 INVALID_DURATION  Duration must be a whole number from 1 to 120 minutes and end by 24:00.

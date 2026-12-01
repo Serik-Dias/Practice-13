@@ -1,0 +1,13 @@
+ RUN  v3.2.7 <project>
+ × src/duration-feedback.test.js > Issue #2 — regression tests for duration feedback (Issue #1) > R1 121 minutes is rejected with a specific message that names the limit and the value 12ms
+ ✓ src/duration-feedback.test.js > Issue #2 — regression tests for duration feedback (Issue #1) > R2 120 minutes is still accepted (AC2 boundary) 0ms
+ ✓ src/duration-feedback.test.js > Issue #2 — regression tests for duration feedback (Issue #1) > R3 0 minutes keeps the general duration message 0ms
+ ✓ src/duration-feedback.test.js > Issue #2 — regression tests for duration feedback (Issue #1) > R4 past start with 121 minutes reports INVALID_DURATION first (check order unchanged) 0ms
+ ✓ src/duration-feedback.test.js > Issue #2 — regression tests for duration feedback (Issue #1) > R5 overlap, blocked and adjacent decisions are unchanged 0ms
+ ✓ src/duration-feedback.test.js > Issue #2 — regression tests for duration feedback (Issue #1) > R6 bookings stay unchanged after all checks (AC5) 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Expected: "121 minutes is too long. Choose a duration of 120 minutes or less."
+Received: "Duration must be a whole number from 1 to 120 minutes and end by 24:00."
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+EXIT=1
