@@ -12,7 +12,10 @@ const decision = (status, reasonCode, message) => ({ available: status === STATU
 
 export function checkAvailability(form, { now = NOW, bookings = BOOKINGS } = {}) {
   const checked = validateRequest(form, { now });
-  if (!checked.ok) return decision(STATUS.INVALID, checked.reasonCode, MESSAGES[checked.reasonCode]);
+  if (!checked.ok) {
+    const message = checked.detail?.tooLong ? MESSAGES.DURATION_TOO_LONG(checked.detail.tooLong) : MESSAGES[checked.reasonCode];
+    return decision(STATUS.INVALID, checked.reasonCode, message);
+  }
 
   const { start, end, minutes, blocked } = checked.value;
   const issue = bookingIssue({ start, end, now, blocked, bookings });

@@ -12,6 +12,7 @@ export const STATUS = Object.freeze({ AVAILABLE: 'available', UNAVAILABLE: 'unav
 export const MESSAGES = Object.freeze({
   INVALID_START: 'Enter the start time as HH:MM, for example 11:00.',
   INVALID_DURATION: 'Duration must be a whole number from 1 to 120 minutes and end by 24:00.',
+  DURATION_TOO_LONG: minutes => `${minutes} minutes is too long. Choose a duration of ${MAX_DURATION} minutes or less.`,
   PAST_START: 'Start time must be after the fixed current time, 09:00.',
   BLOCKED: 'Room A-101 is blocked. Turn off the demo block to check it.',
   OVERLAP: 'This time overlaps the existing 10:00–11:00 booking.',
